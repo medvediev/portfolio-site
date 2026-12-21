@@ -261,6 +261,8 @@
             <span>What would you like?</span>
             <textarea name="message" rows="3" required></textarea>
           </label>
+          <!-- Spam trap: hidden from people, bots tend to tick it -->
+          <input type="checkbox" name="botcheck" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn btn--light">Send message</button>
           <p class="form__note" role="status" aria-live="polite"></p>
         </form>

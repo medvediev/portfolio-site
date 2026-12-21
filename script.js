@@ -92,15 +92,55 @@ if ("IntersectionObserver" in window) {
   revealables.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
 }
 
-/* ---------- Contact form → opens the visitor's mail app ---------- */
+/* ---------- Contact form → sent via Web3Forms ---------- */
+// Public form key from web3forms.com. It can only deliver messages to the
+// inbox it was registered with, so it is safe to keep in the page.
+const WEB3FORMS_KEY = "6e436e35-37e9-4a41-8942-b3ef261cefd0";
+
 const form = document.getElementById("contact-form");
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const data = new FormData(form);
+const note = form.querySelector(".form__note");
+const submitBtn = form.querySelector('button[type="submit"]');
+
+const openMailApp = (data) => {
   const subject = encodeURIComponent(`Commission enquiry from ${data.get("name")}`);
   const body = encodeURIComponent(`${data.get("message")}\n\n— ${data.get("name")} (${data.get("email")})`);
   window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-  form.querySelector(".form__note").textContent = "Opening your email app…";
+};
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = new FormData(form);
+  if (data.get("botcheck")) return; // spam trap ticked
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending…";
+  note.textContent = "";
+
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: `Commission enquiry from ${data.get("name")}`,
+        from_name: "ivnme.com",
+        name: data.get("name"),
+        email: data.get("email"), // becomes the reply-to address
+        message: data.get("message"),
+      }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
+
+    form.reset();
+    note.textContent = "Thank you — your message is on its way. I'll reply by email soon.";
+  } catch (err) {
+    note.textContent = "Sorry, the message couldn't be sent. Opening your email app instead…";
+    setTimeout(() => openMailApp(data), 1200);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Send message";
+  }
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();

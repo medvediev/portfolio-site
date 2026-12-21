@@ -201,6 +201,8 @@ a { color: var(--primary); }
   outline: none; border-color: var(--surface-dark); box-shadow: 0 0 0 3px rgba(29,24,19,.25);
 }
 .form .btn { justify-self: start; }
+.form .btn:disabled { opacity: .7; cursor: progress; }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form__note { font-size: 14px; min-height: 1.4em; }
 
 /* Footer */
