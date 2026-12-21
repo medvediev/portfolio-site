@@ -20,6 +20,7 @@ document.querySelectorAll("[data-email-link]").forEach((a) => {
   const waves = [2, 3, 5, 7].map((k) => ({ k, phase: rand() * Math.PI * 2, amp: rand() }));
   let r = 6;
   const rings = 22;
+  const paths = [];
 
   for (let i = 0; i < rings; i++) {
     r += 4 + rand() * 6 + (i > 14 ? 1 : 0);
@@ -34,10 +35,14 @@ document.querySelectorAll("[data-email-link]").forEach((a) => {
     }
     const path = document.createElementNS(NS, "path");
     path.setAttribute("d", "M" + pts.map((p) => p.map((n) => n.toFixed(1)).join(",")).join("L") + "Z");
-    if (i === 15) path.setAttribute("class", "accent");
-    if (i === rings - 1) path.setAttribute("stroke-width", "2.2");
-    svg.appendChild(path);
+    // Filled rings: a lime band of sapwood between rings 9 and 15.
+    if (i === 15) path.setAttribute("class", "lime");
+    if (i === 9) path.setAttribute("class", "white");
+    if (i === rings - 1) path.setAttribute("stroke-width", "2.4");
+    paths.push(path);
   }
+  // Outermost first, so each filled ring sits behind the ones inside it.
+  paths.reverse().forEach((p) => svg.appendChild(p));
 
   // A drying check running in from the bark.
   const crack = document.createElementNS(NS, "path");
@@ -79,18 +84,6 @@ tabs.forEach((tab) =>
     pieces.forEach((p) => p.classList.toggle("is-hidden", f !== "all" && p.dataset.category !== f));
   })
 );
-
-/* ---------- Reveal on scroll ---------- */
-const revealables = document.querySelectorAll(".section__head, .card, .piece, .steps li, .quote, .callout");
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(
-    (entries) => entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
-    }),
-    { threshold: 0.12 }
-  );
-  revealables.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
-}
 
 /* ---------- Contact form → sent via Web3Forms ---------- */
 // Public form key from web3forms.com. It can only deliver messages to the

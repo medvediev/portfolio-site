@@ -2,8 +2,8 @@
   <!-- Colour follows the system theme. The light-mode wood tone also stays
        readable on dark browser tab bars (e.g. a dark Chrome theme on a light Mac). -->
   <style>
-    svg { color: #c27a4e; }
-    @media (prefers-color-scheme: dark) { svg { color: #faf7f1; } }
+    svg { color: #4d8a2a; }
+    @media (prefers-color-scheme: dark) { svg { color: #e8ebe6; } }
   </style>
   <circle cx="16" cy="16" r="6.5" fill="currentColor" stroke="none"/>
   <path d="M16 138 V44 C16 31 25 29 32 38 L57 77 L89 36 Q98 26 98 42 V124"/>

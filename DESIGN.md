@@ -1,44 +1,40 @@
 ---
 name: Woodcarving portfolio
-description: A warm, editorial personal site for a woodcarver. Adapted from the Claude DESIGN.md in VoltAgent/awesome-design-md — same structure (cream canvas, serif display, alternating cream / dark bands, one scarce accent), re-tuned to wood tones.
+description: Personal woodcarving site built on the Wise DESIGN.md from VoltAgent/awesome-design-md — sage-tinted canvas, white cards, near-black ink, one lime accent, weight-900 display type, 24px radii.
 
 colors:
-  primary: "#a65a32"        # cherry heartwood — CTAs, links, full-bleed callout
-  primary-active: "#86452a"
-  ink: "#1c1712"
-  body: "#3f3830"
-  muted: "#6f665b"
-  muted-soft: "#938a7e"
-  hairline: "#e4dacb"
-  canvas: "#faf7f1"         # birch / limewood
-  surface-soft: "#f4eee4"
-  surface-card: "#eee5d6"
-  surface-cream-strong: "#e5d9c5"
-  surface-dark: "#1d1813"   # walnut
-  surface-dark-elevated: "#2a231c"
-  on-dark: "#faf7f1"
-  on-dark-soft: "#a89e90"
+  primary: "#9fe870"         # lime — primary buttons and illustration fills only
+  primary-active: "#cdffad"
+  primary-pale: "#e2f6d5"    # quote card, badge background
+  ink: "#0e0f0c"             # headings, outlines, footer and contact card
+  body: "#454745"
+  mute: "#868685"
+  canvas: "#ffffff"
+  canvas-soft: "#e8ebe6"     # sage bands and sage cards
 
 typography:
-  display: "Cormorant Garamond 500, letter-spacing -0.02em"   # documented substitute for Copernicus
-  body: "Inter 400 / 500"
+  display: "Inter 900 (substitute for Wise Sans)"
+  sub-display + body: "Inter 400 / 600"
 
-rounded: { md: 8px, lg: 12px, xl: 16px, pill: 9999px }
-spacing: { xs: 8px, md: 16px, lg: 24px, xl: 32px, xxl: 48px, section: 96px }
+rounded: { md: 12px, lg: 16px, xl: 24px, pill: 9999px }
+spacing: { md: 12px, lg: 16px, xl: 24px, 2xl: 32px, 3xl: 48px }
 ---
 
-## Rules carried over from the source system
+## Rules followed from the source system
 
-- Cream canvas everywhere; never pure white or cool grey.
-- Display headlines are serif at regular weight with negative tracking. Never bold serif.
-- The accent (cherry) is scarce on small elements and generous only on the full-bleed commission callout.
-- Bands alternate surface mode, never two of the same in a row:
-  hero (cream) → about (cream cards) → gallery (dark walnut) → process (cream) → commission (cherry) → footer (dark).
-- Depth comes from colour blocks, not shadows.
-- 96px between bands, 32px inside cards.
-- Illustrations are simple line art in ink + accent strokes on cream, not stock photography.
-- Grids reduce columns on smaller screens (3 → 2 → 1) instead of shrinking cards.
+- Bands alternate sage (`canvas-soft`) and white; cards are white on sage and sage on white. Surface contrast is the only elevation: no shadows.
+- Lime is the single accent. It is used for primary buttons and as flat fills in the line illustrations, never as a background band and never next to another green CTA.
+- Display headings are weight 900; everything else is 600 or 400.
+- Buttons and cards use the 24px radius. Buttons are about 48px tall. Primary = lime, tertiary = white with a 1px ink outline.
+- Inputs are white with a 1px ink border and a 12px radius.
+- The contact card is the polarity-flipped dark card: ink background with a lime heading.
+- Only the documented active state is styled (no extra hover effects, no scroll animations). Keyboard focus outlines are kept for accessibility.
 
-## Adapting
+## Deliberate adaptations
 
-Replace the SVG placeholders in the gallery with real photos (`<img>` inside `.piece__art`, `object-fit: cover`, aspect 4/5).
+- Display line-height is a little looser than Wise's 0.85 so heavy lines don't collide on phones.
+- The hero's 1px-outlined white card stands in for Wise's currency-converter card and holds the tree-ring illustration.
+
+## Adding photos
+
+Replace an `<svg>` inside `.piece__art` with `<img src="images/…" alt="…">`. It will fill the box with a 16px radius.
