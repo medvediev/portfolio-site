@@ -1,5 +1,10 @@
-// Where the contact form sends to. Replace with your own address.
-const CONTACT_EMAIL = "hello@example.com";
+// Where the contact form and footer link send to. Assembled from parts so
+// simple scrapers reading the page source don't pick up the full address.
+const CONTACT_EMAIL = ["i.medviediev", "gmail.com"].join("@");
+
+document.querySelectorAll("[data-email-link]").forEach((a) => {
+  a.href = `mailto:${CONTACT_EMAIL}`;
+});
 
 /* ---------- Tree-ring illustration ---------- */
 (function drawRings() {
