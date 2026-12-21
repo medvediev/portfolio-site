@@ -54,6 +54,7 @@ const setMenu = (open) => {
   toggle.setAttribute("aria-expanded", String(open));
   toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   menu.classList.toggle("is-open", open);
+  nav.classList.toggle("is-open", open);
   document.body.style.overflow = open ? "hidden" : "";
 };
 toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
