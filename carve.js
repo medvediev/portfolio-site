@@ -565,6 +565,7 @@ void main(){
     if (!ready || !visible) return;
     const dt = clamp((t - last) / 1000, 0.001, 0.05), gap = t - last; last = t;
     if (now < 0) now = target;
+    if (Math.abs(target - now) > 0.35) now = target; // a link jumped here, so don't replay
     const before = now;
     now += (target - now) * (1 - Math.exp(-dt * 9));
     if (Math.abs(target - now) < 0.00008) now = target;

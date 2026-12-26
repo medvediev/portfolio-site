@@ -8,7 +8,8 @@ colors:
   primary-pale: "#e2f6d5"    # quote card, badge background
   ink: "#0e0f0c"             # headings, outlines, footer and contact card
   body: "#454745"
-  mute: "#868685"
+  mute: "#868685"            # small text on dark
+  mute-strong: "#6b6e68"     # small text on white (passes contrast)
   canvas: "#ffffff"
   canvas-soft: "#e8ebe6"     # sage bands and sage cards
 

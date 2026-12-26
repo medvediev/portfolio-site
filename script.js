@@ -77,6 +77,19 @@ toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expande
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
+/* ---------- Links that pass the carving scene jump instead of gliding ---------- */
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  const scene = document.querySelector(".carve.is-live");
+  const goal = link && document.getElementById(link.hash.slice(1));
+  if (!scene || !goal) return;
+  const to = goal.getBoundingClientRect().top; // distance from the top of the window
+  const { top, bottom } = scene.getBoundingClientRect(), half = window.innerHeight / 2;
+  if (Math.min(0, to) > bottom - half || Math.max(0, to) < top + half) return;
+  page.style.scrollBehavior = "auto";
+  setTimeout(() => { page.style.scrollBehavior = ""; }, 100);
+});
+
 /* ---------- Gallery filter ---------- */
 const tabs = document.querySelectorAll(".tab");
 const pieces = document.querySelectorAll(".piece");
