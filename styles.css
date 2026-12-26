@@ -226,5 +226,5 @@ a { color: var(--ink); }
   .is-live .steps { inset: auto 24px clamp(20px, 5vh, 48px); width: auto; align-items: start; }
   .is-live .steps .card { max-width: 520px; }
   .is-live .steps h3 { font-size: clamp(36px, 10vw, 56px); margin: 4px 0 12px; }
-  .is-live .steps p { font-size: 18px; line-height: 26px; }
+  .is-live :is(.steps p, .section-head .lead) { font-size: 18px; line-height: 26px; text-wrap: balance; }
 }

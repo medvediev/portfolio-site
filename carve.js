@@ -450,8 +450,8 @@ void main(){
       M = Math.min(H, W * 0.62);
       CX = W * mix(0.5, 0.66, aside); CY = H * mix(0.63, 0.5, aside);
     } else {
-      M = Math.min(W * 1.05, H * 0.62);
-      CX = W / 2; CY = H * mix(0.6, 0.4, aside);
+      M = Math.min(W * 1.05, H * 0.56);
+      CX = W / 2; CY = H * mix(0.68, 0.35, aside);
     }
   };
   const resize = () => {
