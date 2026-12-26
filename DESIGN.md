@@ -28,12 +28,19 @@ spacing: { md: 12px, lg: 16px, xl: 24px, 2xl: 32px, 3xl: 48px }
 - Buttons and cards use the 24px radius. Buttons are about 48px tall. Primary = lime, tertiary = white with a 1px ink outline.
 - Inputs are white with a 1px ink border and a 12px radius.
 - The contact card is the polarity-flipped dark card: ink background with a lime heading.
-- Only the documented active state is styled (no extra hover effects, no scroll animations). Keyboard focus outlines are kept for accessibility.
+- Only the documented active state is styled (no extra hover effects). The one scroll animation is the Process carving, see below. Keyboard focus outlines are kept for accessibility.
 
 ## Deliberate adaptations
 
 - Display line-height is a little looser than Wise's 0.85 so heavy lines don't collide on phones.
 - The hero's 1px-outlined white card stands in for Wise's currency-converter card and holds the tree-ring illustration.
+
+## Scroll carving (Process section)
+
+- `carve.js` pins a full-screen scene and carves a wood block into a bird as the page scrolls: title, four steps with one large caption at a time, then the quote while the bird makes one full turn.
+- Lime appears only on the tool handles, as an illustration fill.
+- Without WebGL, without JavaScript or with "reduce motion" on, the heading, step cards and quote card show as before.
+- Scroll length is `.carve.is-live { height }` in `styles.css`; step timing is the `T` table in `carve.js`.
 
 ## Adding photos
 

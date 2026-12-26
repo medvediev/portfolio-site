@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -219,19 +219,23 @@
     </div>
   </section>
 
-  <!-- PROCESS · white band, sage cards, pale-green quote card -->
+  <!-- PROCESS · white band, sage cards, pale-green quote card.
+       carve.js turns this into a full-screen scene that carves a bird as you scroll. Without it, the cards show. -->
   <section class="band" id="process">
-    <div class="container">
+    <div class="carve" data-carve>
+    <div class="carve__stage">
+    <div class="carve__view" aria-hidden="true"></div>
+    <div class="container carve__text">
       <div class="section-head">
         <p class="eyebrow">Process</p>
-        <h2>From log to oiled piece.</h2>
+        <h2>From block to oiled piece.</h2>
         <p class="lead">Roughly a week of evenings for a spoon, longer for a bowl.</p>
       </div>
       <ol class="grid grid--4 steps">
         <li class="card card--sage">
           <span class="steps__num">01</span>
-          <h3>Split</h3>
-          <p>Fresh wood is split with a hatchet along the grain, keeping the pith out to avoid cracks.</p>
+          <h3>Draw</h3>
+          <p>It starts as a plain wood block. The outline goes on in pencil, lined up with the grain.</p>
         </li>
         <li class="card card--sage">
           <span class="steps__num">02</span>
@@ -252,6 +256,8 @@
       <blockquote class="card card--green quote">
         “The knife only needs to be sharp. Everything else is listening to the wood.”
       </blockquote>
+    </div>
+    </div>
     </div>
   </section>
 
@@ -314,6 +320,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
+<script src="carve.js?v=1"></script>
 </body>
 </html>

@@ -56,7 +56,13 @@ const nav = document.querySelector(".nav");
 const toggle = document.querySelector(".nav__toggle");
 const menu = document.getElementById("nav-menu");
 
-const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 8);
+const page = document.documentElement;
+const onScroll = () => {
+  nav.classList.toggle("is-scrolled", window.scrollY > 8);
+  // Colour behind the page, seen when it bounces past the end: dark like the
+  // footer in the lower half, white like the nav in the upper half.
+  page.classList.toggle("is-low", window.scrollY > (page.scrollHeight - window.innerHeight) / 2);
+};
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
